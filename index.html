@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <title>Para a Mulher da Minha Vida!</title>
+</head>
+<body>
+    
+    <div class="fundo-animado"></div>
+
+    <audio id="musicaFundo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="perspectiva-3d">
+        <main class="ultra-card" id="cartaoPrincipal">
+            <h2 class="subtitulo">MOMENTOS INESQUECÍVEIS</h2>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5YSI1311X8t31PBjkBG4CZ?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <h1 id="frase" class="texto-digitado"></h1>
+            
+            <div class="imagem-container">
+                <div class="brilho-giratorio"></div>
+                <img id="imagem" src="" alt="Nossas Memórias" onclick="proximaFoto()">
+            </div>
+
+            <p class="dica">✨ Clique na foto ✨</p>
+
+            <div class="progress-container">
+                <div id="barraProgresso" class="progress-fill"></div>
+            </div>
+
+            <button id="btnSurpresa" onclick="abrirCarta(event)">
+                <span>💌 Ler Mensagem Especial</span>
+            </button>
+        </main>
+    </div>
+
+    <div id="modalCarta" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharCarta()">&times;</span>
+            <div class="icone-carta">🎀</div>
+            <h3 class="titulo-carta">Minha Rainha,</h3>
+            <p class="texto-carta">
+                Mãe, você é a estrela mais brilhante da minha vida! <br><br>
+                Cada foto aqui é um pedacinho da nossa história. Obrigado por tudo que você faz por mim. <br><br>
+                Eu te amo ao infinito e além!
+            </p>
+            <p class="assinatura">Com amor eterno,<br>Seu filho</p>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

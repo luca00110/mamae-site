@@ -1,0 +1,1017 @@
+/* ============================================================
+   DIA DAS MÃES — CSS EXTRAORDINÁRIO
+   Uma experiência visual de amor, pétalas e luz vermelha
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap');
+
+/* ── VARIÁVEIS ── */
+:root {
+  --vermelho-profundo:   #8B0000;
+  --vermelho-vivo:       #C0392B;
+  --vermelho-rosa:       #E74C3C;
+  --rosa-quente:         #FF4757;
+  --rosa-claro:          #FF6B81;
+  --rosa-suave:          #FFB3BA;
+  --dourado:             #FFD700;
+  --dourado-suave:       #F9A825;
+  --creme:               #FFF5F5;
+  --branco:              #FFFFFF;
+  --sombra-vermelho:     rgba(192, 57, 43, 0.4);
+  --sombra-profunda:     rgba(139, 0, 0, 0.6);
+  --glow-rosa:           rgba(255, 71, 87, 0.5);
+  --font-titulo:        'Sacramento', cursive;
+  --font-corpo:         'Poppins', sans-serif;
+}
+
+/* ── RESET & BASE ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-corpo);
+  background: #1a0000;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR PERSONALIZADO ── */
+body::after {
+  content: '❤';
+  position: fixed;
+  top: 0; left: 0;
+  font-size: 18px;
+  color: var(--rosa-quente);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 6px var(--glow-rosa));
+  transition: transform 0.1s ease;
+  animation: heartPulse 1s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%       { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* ── FUNDO ANIMADO ── */
+.fundo-animado {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(139,0,0,0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(192,57,43,0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,71,87,0.15) 0%, transparent 70%),
+    linear-gradient(135deg, #0d0000 0%, #1a0000 30%, #2d0505 60%, #1a0000 100%);
+  animation: fundoPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes fundoPulse {
+  0%   { filter: brightness(1)   hue-rotate(0deg); }
+  50%  { filter: brightness(1.1) hue-rotate(5deg); }
+  100% { filter: brightness(0.9) hue-rotate(-5deg); }
+}
+
+/* Camada de estrelas / partículas de brilho */
+.fundo-animado::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10%  15%, rgba(255,180,180,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25%  60%, rgba(255,215,  0,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40%  30%, rgba(255,100,100,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55%  80%, rgba(255,180,180,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70%  10%, rgba(255,215,  0,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85%  50%, rgba(255,100,100,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15%  90%, rgba(255,215,  0,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90%  75%, rgba(255,180,180,0.9) 0%, transparent 100%),
+    radial-gradient(2px 2px at 33%  45%, rgba(255, 71, 87,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 67%  25%, rgba(255,215,  0,0.5) 0%, transparent 100%);
+  animation: brilharEstelas 4s ease-in-out infinite alternate;
+}
+
+.fundo-animado::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(192,57,43,0.03) 60px,
+      rgba(192,57,43,0.03) 61px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,71,87,0.02) 60px,
+      rgba(255,71,87,0.02) 61px
+    );
+}
+
+@keyframes brilharEstelas {
+  0%   { opacity: 0.4; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.02); }
+}
+
+/* ── PÉTALAS CAINDO ── */
+@keyframes petalaCair {
+  0%   { transform: translateY(-120px) translateX(0)    rotate(0deg)   scale(1);   opacity: 0; }
+  10%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translateY(110vh)  translateX(80px)  rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes petalaCair2 {
+  0%   { transform: translateY(-100px) translateX(0)     rotate(0deg)    scale(0.8); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateY(110vh)  translateX(-60px) rotate(-540deg) scale(0.3); opacity: 0; }
+}
+
+/* Pétalas geradas via pseudo-elementos aninhados em .fundo-animado */
+/* Usamos elementos extras via JS — ou declaramos N spans com classe .petala */
+/* Para funcionar só com CSS, criamos pétalas diretamente aqui como before/after em wrappers */
+
+/* ── PERSPECTIVA 3D CONTAINER ── */
+.perspectiva-3d {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  perspective: 1200px;
+}
+
+/* ── ULTRA-CARD PRINCIPAL ── */
+.ultra-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,0.07) 0%,
+      rgba(255,255,255,0.03) 40%,
+      rgba(139,0,0,0.15)    100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,107,129,0.25);
+  border-radius: 32px;
+  padding: 52px 44px;
+  box-shadow:
+    0  0  0   1px rgba(255,71,87,0.1),
+    0  8px 32px   rgba(0,0,0,0.5),
+    0 24px 80px   var(--sombra-profunda),
+    0  0  120px   rgba(192,57,43,0.2),
+    inset 0  1px 0 rgba(255,200,200,0.15),
+    inset 0 -1px 0 rgba(139,0,0,0.2);
+  animation:
+    cardEntrada 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+    cardFlutuar 6s ease-in-out 1.2s infinite alternate;
+  transform-style: preserve-3d;
+}
+
+@keyframes cardEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotateX(12deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)    rotateX(0deg)  scale(1);
+  }
+}
+
+@keyframes cardFlutuar {
+  0%   { transform: translateY(0px)  rotateX(0deg)   rotateY(0deg); }
+  33%  { transform: translateY(-8px) rotateX(1deg)   rotateY(0.5deg); }
+  66%  { transform: translateY(-4px) rotateX(-0.5deg) rotateY(-0.5deg); }
+  100% { transform: translateY(-10px) rotateX(0.5deg) rotateY(1deg); }
+}
+
+/* Borda brilhante animada */
+.ultra-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 34px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent   0deg,
+    var(--rosa-claro)  60deg,
+    var(--vermelho-rosa) 120deg,
+    var(--dourado)     180deg,
+    var(--vermelho-vivo) 240deg,
+    var(--rosa-quente)  300deg,
+    transparent  360deg
+  );
+  z-index: -1;
+  animation: girarBorda 4s linear infinite;
+  opacity: 0.7;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes girarBorda {
+  to { --angle: 360deg; }
+}
+
+.ultra-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 34px;
+  background: conic-gradient(
+    from calc(var(--angle, 0deg) + 180deg),
+    transparent   0deg,
+    rgba(255,71,87,0.4)  60deg,
+    rgba(255,215,0,0.3)  120deg,
+    transparent  180deg
+  );
+  z-index: -1;
+  animation: girarBorda 4s linear infinite;
+  opacity: 0.5;
+}
+
+/* ── SUBTÍTULO ── */
+.subtitulo {
+  font-family: var(--font-corpo);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rosa-claro);
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+  animation: aparecer 1s ease 0.4s both;
+}
+
+.subtitulo::before,
+.subtitulo::after {
+  content: '✦';
+  display: inline-block;
+  margin: 0 12px;
+  color: var(--dourado);
+  animation: girarEstrela 3s linear infinite;
+}
+
+@keyframes girarEstrela {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SPOTIFY IFRAME ── */
+iframe {
+  border-radius: 16px !important;
+  margin-bottom: 32px;
+  display: block;
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.5),
+    0 0  40px rgba(192,57,43,0.25);
+  animation: aparecer 1s ease 0.6s both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+iframe:hover {
+  transform: scale(1.01);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.6),
+    0 0  60px rgba(255,71,87,0.35);
+}
+
+/* ── TEXTO DIGITADO ── */
+#frase {
+  font-family: var(--font-titulo);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 400;
+  text-align: center;
+  color: var(--branco);
+  min-height: 3.5rem;
+  margin-bottom: 36px;
+  line-height: 1.3;
+  text-shadow:
+    0 0  20px var(--glow-rosa),
+    0 0  40px rgba(192,57,43,0.5),
+    0 2px  4px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+#frase::after {
+  content: '|';
+  display: inline-block;
+  color: var(--rosa-quente);
+  animation: piscarCursor 0.8s step-end infinite;
+  margin-left: 3px;
+  text-shadow: 0 0 10px var(--rosa-quente);
+}
+
+@keyframes piscarCursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── CONTAINER DA IMAGEM ── */
+.imagem-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 16px;
+}
+
+/* ── MOLDURA DE CORAÇÕES PULSANDO ── */
+
+/* Anel base com glow suave por trás dos corações */
+.brilho-giratorio {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 0;
+  animation: molduraPulsar 1.8s ease-in-out infinite;
+}
+
+@keyframes molduraPulsar {
+  0%,100% { transform: scale(1);    filter: drop-shadow(0 0 8px  rgba(255,71,87,0.5)); }
+  50%      { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255,71,87,0.9)); }
+}
+
+/* Círculo de fundo escuro para "recortar" o interior */
+.brilho-giratorio::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #1a0000;
+  z-index: 1;
+}
+
+/* Os 12 corações posicionados ao redor via clip rotacionado */
+.brilho-giratorio::after {
+  content:
+    '❤' '❤' '❤' '❤' '❤' '❤'
+    '❤' '❤' '❤' '❤' '❤' '❤';
+  /* fallback visual — corações reais são injetados via JS se disponível */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* Anel colorido visível entre os corações */
+  background: transparent;
+  border: 3px solid transparent;
+  box-shadow:
+    0 0 0 3px rgba(255,71,87,0.25),
+    0 0 0 6px rgba(192,57,43,0.15);
+  z-index: 0;
+}
+
+/* ── CORAÇÕES INDIVIDUAIS ao redor da imagem ──
+   Usamos múltiplos seletores de nth-child em .coracao-moldura
+   injetados via CSS puro com posicionamento polar.
+   Se o HTML não tiver .coracao-moldura, usamos pseudo-elementos
+   da .imagem-container para desenhar o anel de corações. */
+
+/* Cada .coracao-moldura é um span gerado pelo JS ou declarado no HTML */
+.coracao-moldura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--rosa-quente);
+  filter: drop-shadow(0 0 5px rgba(255,71,87,0.9));
+  transform-origin: center;
+  /* Cada coração pulsa em fase ligeiramente diferente */
+  animation: coracaoPulsar 1.8s ease-in-out infinite;
+}
+
+/* Deslocamento polar — cada coração fica a ~120px do centro */
+.coracao-moldura:nth-child(1)  { transform: rotate(  0deg) translateY(-120px) rotate(  0deg); animation-delay: 0.00s; }
+.coracao-moldura:nth-child(2)  { transform: rotate( 30deg) translateY(-120px) rotate(-30deg); animation-delay: 0.15s; }
+.coracao-moldura:nth-child(3)  { transform: rotate( 60deg) translateY(-120px) rotate(-60deg); animation-delay: 0.30s; }
+.coracao-moldura:nth-child(4)  { transform: rotate( 90deg) translateY(-120px) rotate(-90deg); animation-delay: 0.45s; }
+.coracao-moldura:nth-child(5)  { transform: rotate(120deg) translateY(-120px) rotate(-120deg); animation-delay: 0.60s; }
+.coracao-moldura:nth-child(6)  { transform: rotate(150deg) translateY(-120px) rotate(-150deg); animation-delay: 0.75s; }
+.coracao-moldura:nth-child(7)  { transform: rotate(180deg) translateY(-120px) rotate(-180deg); animation-delay: 0.90s; }
+.coracao-moldura:nth-child(8)  { transform: rotate(210deg) translateY(-120px) rotate(-210deg); animation-delay: 1.05s; }
+.coracao-moldura:nth-child(9)  { transform: rotate(240deg) translateY(-120px) rotate(-240deg); animation-delay: 1.20s; }
+.coracao-moldura:nth-child(10) { transform: rotate(270deg) translateY(-120px) rotate(-270deg); animation-delay: 1.35s; }
+.coracao-moldura:nth-child(11) { transform: rotate(300deg) translateY(-120px) rotate(-300deg); animation-delay: 1.50s; }
+.coracao-moldura:nth-child(12) { transform: rotate(330deg) translateY(-120px) rotate(-330deg); animation-delay: 1.65s; }
+
+/* Corações menores (anel interno) — tamanho e distância diferentes */
+.coracao-moldura:nth-child(odd) {
+  font-size: 16px;
+  color: var(--dourado);
+  filter: drop-shadow(0 0 4px rgba(255,215,0,0.8));
+  /* Empurra levemente para dentro */
+  --raio: 108px;
+}
+
+.coracao-moldura:nth-child(even) {
+  font-size: 22px;
+  color: var(--rosa-quente);
+  filter: drop-shadow(0 0 6px rgba(255,71,87,1));
+  --raio: 122px;
+}
+
+@keyframes coracaoPulsar {
+  0%, 100% { transform: rotate(var(--rot,0deg)) translateY(var(--ty,-120px)) rotate(var(--rot-inv,0deg)) scale(1);   opacity: 0.85; }
+  50%       { transform: rotate(var(--rot,0deg)) translateY(var(--ty,-120px)) rotate(var(--rot-inv,0deg)) scale(1.45); opacity: 1; }
+}
+
+/* Reaplica com variáveis individuais para preservar posição ao pulsar */
+.coracao-moldura:nth-child(1)  { --rot:   0deg; --ty: -120px; --rot-inv:   0deg; }
+.coracao-moldura:nth-child(2)  { --rot:  30deg; --ty: -120px; --rot-inv: -30deg; }
+.coracao-moldura:nth-child(3)  { --rot:  60deg; --ty: -120px; --rot-inv: -60deg; }
+.coracao-moldura:nth-child(4)  { --rot:  90deg; --ty: -120px; --rot-inv: -90deg; }
+.coracao-moldura:nth-child(5)  { --rot: 120deg; --ty: -120px; --rot-inv: -120deg; }
+.coracao-moldura:nth-child(6)  { --rot: 150deg; --ty: -120px; --rot-inv: -150deg; }
+.coracao-moldura:nth-child(7)  { --rot: 180deg; --ty: -120px; --rot-inv: -180deg; }
+.coracao-moldura:nth-child(8)  { --rot: 210deg; --ty: -120px; --rot-inv: -210deg; }
+.coracao-moldura:nth-child(9)  { --rot: 240deg; --ty: -120px; --rot-inv: -240deg; }
+.coracao-moldura:nth-child(10) { --rot: 270deg; --ty: -120px; --rot-inv: -270deg; }
+.coracao-moldura:nth-child(11) { --rot: 300deg; --ty: -120px; --rot-inv: -300deg; }
+.coracao-moldura:nth-child(12) { --rot: 330deg; --ty: -120px; --rot-inv: -330deg; }
+
+/* Imagem */
+#imagem {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255,180,180,0.3);
+  cursor: none;
+  z-index: 1;
+  transition:
+    transform   0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter      0.4s ease,
+    box-shadow  0.4s ease;
+  box-shadow:
+    0 0 0   3px rgba(255,71,87,0.4),
+    0 0  20px rgba(192,57,43,0.6),
+    0 0  50px rgba(192,57,43,0.3);
+}
+
+#imagem:hover {
+  transform: scale(1.08) rotate(3deg);
+  filter: brightness(1.1) saturate(1.3);
+  box-shadow:
+    0 0 0   3px var(--rosa-quente),
+    0 0  30px rgba(255,71,87,0.8),
+    0 0  70px rgba(255,71,87,0.4);
+}
+
+#imagem:active {
+  transform: scale(0.95) rotate(-2deg);
+}
+
+/* ── DICA ── */
+.dica {
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(255,179,186,0.7);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+  animation: piscarDica 2.5s ease-in-out infinite;
+}
+
+@keyframes piscarDica {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ── BARRA DE PROGRESSO ── */
+.progress-container {
+  width: 100%;
+  height: 5px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  margin-bottom: 36px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.04);
+  border-radius: 999px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--vermelho-profundo),
+    var(--vermelho-vivo),
+    var(--rosa-quente),
+    var(--dourado)
+  );
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow:
+    0 0  8px rgba(255,71,87,0.8),
+    0 0 16px rgba(255,71,87,0.4);
+}
+
+/* Faísca no final da barra */
+.progress-fill::after {
+  content: '✦';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--dourado);
+  filter: drop-shadow(0 0 4px var(--dourado));
+  animation: girarEstrela 1s linear infinite;
+}
+
+/* ── BOTÃO SURPRESA ── */
+#btnSurpresa {
+  display: block;
+  width: 100%;
+  padding: 18px 32px;
+  border: none;
+  border-radius: 999px;
+  cursor: none;
+  font-family: var(--font-corpo);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--branco);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--vermelho-profundo) 0%,
+    var(--vermelho-vivo)    40%,
+    var(--rosa-quente)      70%,
+    var(--dourado-suave)   100%
+  );
+  background-size: 200% 200%;
+  animation:
+    aparecer       1s ease 1s both,
+    gradienteBtn  4s ease-in-out infinite alternate;
+  box-shadow:
+    0  6px 24px var(--sombra-vermelho),
+    0 12px 48px rgba(139,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transition:
+    transform   0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow  0.3s ease;
+}
+
+@keyframes gradienteBtn {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 100% 50%; }
+}
+
+#btnSurpresa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.25) 0%,
+    transparent 50%,
+    rgba(255,255,255,0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#btnSurpresa::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255,255,255,0.2);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+#btnSurpresa:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow:
+    0 10px 36px var(--sombra-vermelho),
+    0 20px 60px rgba(139,0,0,0.5),
+    0  0  40px var(--glow-rosa),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+#btnSurpresa:hover::before { opacity: 1; }
+#btnSurpresa:hover::after  { left: 125%; }
+
+#btnSurpresa:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+#btnSurpresa span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── PARTÍCULAS DE CORAÇÃO (JS injeta .petala) ── */
+.petala {
+  position: fixed;
+  top: -60px;
+  font-size: 1.2rem;
+  pointer-events: none;
+  z-index: 1;
+  animation: petalaCair var(--dur, 6s) var(--delay, 0s) linear infinite;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 3px rgba(255,71,87,0.5));
+}
+
+.petala:nth-child(odd)  { animation-name: petalaCair;  }
+.petala:nth-child(even) { animation-name: petalaCair2; }
+
+/* ── MODAL ── */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,0);
+  backdrop-filter: blur(0px);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.modal.aberto {
+  display: flex;
+  animation: modalFundo 0.4s ease forwards;
+}
+
+@keyframes modalFundo {
+  to {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+}
+
+/* Conteúdo do modal */
+.modal-conteudo {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  background:
+    linear-gradient(145deg,
+      rgba(40,0,0,0.95)  0%,
+      rgba(25,0,0,0.98) 60%,
+      rgba(50,5,5,0.92) 100%);
+  border: 1px solid rgba(255,107,129,0.3);
+  border-radius: 28px;
+  padding: 52px 44px 44px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow:
+    0  0   0  1px rgba(255,71,87,0.15),
+    0 24px 80px rgba(0,0,0,0.8),
+    0  0 120px rgba(192,57,43,0.3),
+    inset 0  1px 0 rgba(255,180,180,0.12);
+  animation: modalEntrar 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.88) rotateX(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)    scale(1)    rotateX(0deg);
+  }
+}
+
+/* Decoração de fundo do modal */
+.modal-conteudo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(192,57,43,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(255,71,87,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Botão fechar */
+.fechar {
+  position: absolute;
+  top: 18px; right: 22px;
+  font-size: 1.6rem;
+  color: rgba(255,179,186,0.6);
+  cursor: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  line-height: 1;
+}
+
+.fechar:hover {
+  color: var(--rosa-quente);
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* Ícone da carta */
+.icone-carta {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  display: block;
+  animation:
+    aparecer     0.5s ease 0.2s both,
+    balancarCarta 3s ease-in-out 0.7s infinite;
+  filter: drop-shadow(0 4px 16px rgba(255,71,87,0.6));
+}
+
+@keyframes balancarCarta {
+  0%, 100% { transform: rotate(-5deg) scale(1);    }
+  50%       { transform: rotate( 5deg) scale(1.08); }
+}
+
+/* Título da carta */
+.titulo-carta {
+  font-family: var(--font-titulo);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 400;
+  color: var(--branco);
+  margin-bottom: 24px;
+  text-shadow:
+    0 0  16px var(--glow-rosa),
+    0 0  32px rgba(192,57,43,0.6);
+  animation: aparecer 0.5s ease 0.4s both;
+}
+
+/* Texto da carta */
+.texto-carta {
+  font-family: var(--font-corpo);
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(255,220,220,0.9);
+  margin-bottom: 28px;
+  animation: aparecer 0.5s ease 0.6s both;
+  position: relative;
+}
+
+/* Linha decorativa */
+.texto-carta::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rosa-quente), transparent);
+  margin: 20px auto 0;
+  border-radius: 999px;
+}
+
+/* Assinatura */
+.assinatura {
+  font-family: var(--font-titulo);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--rosa-suave);
+  line-height: 1.6;
+  animation: aparecer 0.5s ease 0.8s both;
+  text-shadow: 0 0 12px rgba(255,179,186,0.5);
+}
+
+/* ── ORNAMENTOS DECORATIVOS NO MODAL ── */
+.modal-conteudo::after {
+  content: '✦  ♥  ✦';
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,107,129,0.3);
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+}
+
+/* ── EFEITO DE RIPPLE NAS PARTÍCULAS DO BOTÃO ── */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  width: 20px;
+  height: 20px;
+  animation: ripple 0.7s ease-out forwards;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+/* ── CORAÇÃO EXPLODINDO NO CLIQUE ── */
+@keyframes coracao-explodir {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(0deg);   opacity: 1; }
+  60%  { transform: translate(-50%, -50%) scale(1.5) rotate(20deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.8) rotate(-10deg); opacity: 0; }
+}
+
+.coracao-click {
+  position: fixed;
+  font-size: 2rem;
+  pointer-events: none;
+  z-index: 9999;
+  animation: coracao-explodir 0.7s ease-out forwards;
+  filter: drop-shadow(0 0 8px var(--glow-rosa));
+}
+
+/* ── NÚMERO DE FOTOS FLUTUANTE ── */
+.foto-numero {
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--vermelho-vivo), var(--rosa-quente));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: white;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(192,57,43,0.6);
+  animation: aparecer 0.3s ease both;
+}
+
+/* ── GLASSMORPHISM NOS CARDS INTERNOS ── */
+.glass-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,180,180,0.12);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── LOADING STATE DA IMAGEM ── */
+#imagem[src=""],
+#imagem:not([src]) {
+  background: linear-gradient(
+    135deg,
+    rgba(139,0,0,0.3),
+    rgba(192,57,43,0.2),
+    rgba(139,0,0,0.3)
+  );
+  background-size: 200% 200%;
+  animation:
+    shimmer 2s linear infinite,
+    cardFlutuar 6s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+/* ── TEXTO "Feliz Dia das Mães" DECORATIVO VERTICAL ── */
+.ultra-card > *:first-child::before {
+  content: '❤ feliz dia das mães ❤';
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,107,129,0.25);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── BREAKPOINTS RESPONSIVOS ── */
+@media (max-width: 600px) {
+  .ultra-card {
+    padding: 36px 24px;
+    border-radius: 24px;
+  }
+
+  .imagem-container {
+    width: 190px;
+    height: 190px;
+  }
+
+  #frase {
+    font-size: 1.8rem;
+    min-height: 2.8rem;
+  }
+
+  .modal-conteudo {
+    padding: 40px 28px 36px;
+    border-radius: 22px;
+  }
+
+  .titulo-carta  { font-size: 2rem; }
+  .texto-carta   { font-size: 0.92rem; }
+  .assinatura    { font-size: 1.4rem; }
+}
+
+@media (max-width: 380px) {
+  .ultra-card { padding: 28px 18px; }
+  .imagem-container { width: 160px; height: 160px; }
+}
+
+/* ── ACESSIBILIDADE ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── SELEÇÃO DE TEXTO ── */
+::selection {
+  background: rgba(255,71,87,0.35);
+  color: white;
+}
+
+/* ── SCROLLBAR PERSONALIZADA ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a0000;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--vermelho-vivo), var(--rosa-quente));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--rosa-quente), var(--dourado-suave));
+}
+
+/* ── ANIMAÇÕES DE ENTRADA ESCALONADAS ── */
+.ultra-card > * {
+  animation: aparecer 0.7s ease both;
+}
+.ultra-card > *:nth-child(1) { animation-delay: 0.3s; }
+.ultra-card > *:nth-child(2) { animation-delay: 0.5s; }
+.ultra-card > *:nth-child(3) { animation-delay: 0.7s; }
+.ultra-card > *:nth-child(4) { animation-delay: 0.9s; }
+.ultra-card > *:nth-child(5) { animation-delay: 1.0s; }
+.ultra-card > *:nth-child(6) { animation-delay: 1.1s; }
+.ultra-card > *:nth-child(7) { animation-delay: 1.2s; }
+
+/* ── HOVER GLOW NO CARD ── */
+.ultra-card:hover {
+  box-shadow:
+    0  0  0   1px rgba(255,71,87,0.2),
+    0 12px 40px   rgba(0,0,0,0.6),
+    0 32px 100px  var(--sombra-profunda),
+    0  0  160px   rgba(192,57,43,0.3),
+    inset 0  1px 0 rgba(255,200,200,0.2),
+    inset 0 -1px 0 rgba(139,0,0,0.3);
+}
+
+/* ── EFEITO TILT NO HOVER DO CARD (via JS com CSS vars) ── */
+.ultra-card {
+  --tiltX: 0deg;
+  --tiltY: 0deg;
+  transform:
+    rotateX(var(--tiltX))
+    rotateY(var(--tiltY))
+    translateY(0px);
+}
